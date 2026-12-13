@@ -276,15 +276,10 @@
   }
 </style>
           <!-- Project 1 -->
-        <article class="mini-artifact" data-category="cloud">
-  <a
-    href="https://github.com/Maifleur/Maifleur.github.io/blob/main/Projects/Assignment%201%20Report.pdf"
-    target="_blank"
-    rel="noopener"
-    class="mini-poster"
-  >
+      <article class="mini-artifact" data-category="cloud">
+  <div class="mini-poster">
     <img src="images/industry-talk1.webp" alt="Creative Thinking talk poster preview" />
-  </a>
+  </div>
 
   <div>
     <div class="mini-meta">ASSIGNMENT 1 · TALK 1 · 5% · CLO1</div>
@@ -311,7 +306,7 @@
         View Report
       </a>
       <a
-        href="https://www.linkedin.com/in/maifleur"
+        href="https://lnkd.in/p/ggNWcP-A"
         target="_blank"
         rel="noopener"
         class="btn btn-secondary"
@@ -322,27 +317,6 @@
     </div>
   </div>
 </article>
-
-<script>
-  (function () {
-    const copyMap = {
-      contribution: "With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking, event photos, my study reflection, and a LinkedIn summary post.",
-      learning: "Creative thinking and metacognition help frame problems clearly, compare design choices, and connect data and software engineering concepts to real-world use.",
-      next: "Keep using quick self-checks while studying and coding to verify assumptions and improve problem-solving habits."
-    };
-
-    const buttons = document.querySelectorAll(".mini-tab");
-    const textNode = document.getElementById("miniArtifactText");
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        textNode.textContent = copyMap[btn.getAttribute("data-tab")];
-      });
-    });
-  })();
-</script>
 
           <!-- Project 2 -->
           <article class="project-card" data-category="cloud">
