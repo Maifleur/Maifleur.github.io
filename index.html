@@ -188,24 +188,18 @@
 
     <!-- Projects Section -->
  <style>
-  .mini-artifact {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 1.5rem;
-    align-items: start;
-    background: var(--bg-card);
-    border: var(--card-border);
-    border-radius: var(--radius-md);
-    padding: 1.5rem;
-    box-shadow: var(--soft-shadow);
-    margin-bottom: 1.75rem;
-  }
-
   .mini-poster {
     border-radius: var(--radius-sm);
     overflow: hidden;
     border: var(--card-border);
     aspect-ratio: 3 / 4.2;
+    background: var(--bg-secondary);
+    cursor: zoom-in;
+    position: relative;
+  }
+
+  .mini-poster.is-zoomed {
+    cursor: zoom-out;
   }
 
   .mini-poster img {
@@ -213,71 +207,18 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    transform-origin: center center;
+    transform: scale(1);
+    transition: transform 0.28s ease;
   }
 
-  .mini-meta {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--accent-pink);
-    margin-bottom: 0.25rem;
-  }
-
-  .mini-title {
-    font-family: var(--font-serif);
-    font-size: 1.45rem;
-    font-weight: 700;
-    margin-bottom: 0.85rem;
-  }
-
-  .mini-tabs {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.9rem;
-  }
-
-  .mini-tab {
-    padding: 0.32rem 0.75rem;
-    border-radius: var(--radius-full);
-    border: var(--card-border);
-    background: transparent;
-    color: var(--text-muted);
-    font-family: inherit;
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .mini-tab.active {
-    background: var(--accent-pink-soft);
-    color: var(--accent-pink);
-    border-color: var(--accent-pink);
-  }
-
-  .mini-text {
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    margin-bottom: 1.15rem;
-  }
-
-  .mini-actions {
-    display: flex;
-    gap: 0.65rem;
-    flex-wrap: wrap;
-  }
-
-  @media (max-width: 720px) {
-    .mini-artifact {
-      grid-template-columns: 1fr;
-    }
-    .mini-poster {
-      max-width: 240px;
-    }
+  .mini-poster.is-zoomed img {
+    transform: scale(1.85);
   }
 </style>
           <!-- Project 1 -->
       <article class="mini-artifact" data-category="cloud">
-  <div class="mini-poster">
+  <div class="mini-poster" id="miniPosterZoom" title="Click to zoom">
     <img src="images/industry-talk1.webp" alt="Creative Thinking talk poster preview" />
   </div>
 
@@ -306,7 +247,7 @@
         View Report
       </a>
       <a
-        href="https://lnkd.in/p/ggNWcP-A"
+        href="https://www.linkedin.com/in/maifleur"
         target="_blank"
         rel="noopener"
         class="btn btn-secondary"
@@ -318,6 +259,60 @@
   </div>
 </article>
 
+<script>
+  (function () {
+    // Reflection tabs
+    const copyMap = {
+      contribution: "With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking, event photos, my study reflection, and a LinkedIn summary post.",
+      learning: "Creative thinking and metacognition help frame problems clearly, compare design choices, and connect data and software engineering concepts to real-world use.",
+      next: "Keep using quick self-checks while studying and coding to verify assumptions and improve problem-solving habits."
+    };
+
+    const buttons = document.querySelectorAll(".mini-tab");
+    const textNode = document.getElementById("miniArtifactText");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        textNode.textContent = copyMap[btn.getAttribute("data-tab")];
+      });
+    });
+
+    // Click-to-zoom & pan on poster image
+    const posterBox = document.getElementById("miniPosterZoom");
+    const posterImg = posterBox ? posterBox.querySelector("img") : null;
+
+    if (posterBox && posterImg) {
+      posterBox.addEventListener("click", (e) => {
+        const isZoomed = posterBox.classList.toggle("is-zoomed");
+        if (!isZoomed) {
+          posterImg.style.transformOrigin = "center center";
+        } else {
+          const rect = posterBox.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          posterImg.style.transformOrigin = `${x}% ${y}%`;
+        }
+      });
+
+      posterBox.addEventListener("mousemove", (e) => {
+        if (!posterBox.classList.contains("is-zoomed")) return;
+        const rect = posterBox.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        posterImg.style.transformOrigin = `${x}% ${y}%`;
+      });
+
+      posterBox.addEventListener("mouseleave", () => {
+        if (posterBox.classList.contains("is-zoomed")) {
+          posterBox.classList.remove("is-zoomed");
+          posterImg.style.transformOrigin = "center center";
+        }
+      });
+    }
+  })();
+</script>
           <!-- Project 2 -->
           <article class="project-card" data-category="cloud">
             <div class="project-thumb">🅿️</div>
