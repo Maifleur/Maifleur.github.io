@@ -187,22 +187,7 @@
     </section>
 
     <!-- Projects Section -->
-   <section id="projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Selected Works</span>
-          <h2 class="section-title">Featured Projects</h2>
-        </div>
-
-        <!-- Category Filter Buttons -->
-        <div class="filter-tabs" role="tablist">
-          <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="Talk">Industry Talk</button>
-          <button class="filter-btn" data-filter="web">Web & UI</button>
-          <button class="filter-btn" data-filter="cloud">Cloud & Systems</button>
-        </div>
-
-        <style>
+ <style>
   .mini-artifact {
     display: grid;
     grid-template-columns: 220px 1fr;
@@ -290,13 +275,16 @@
     }
   }
 </style>
-
-  <article class="mini-artifact" data-category="cloud">
-           <img
-      src="images/industry-talk1.webp"
-      alt="Industry talk thumbnail"
-  
-    />
+          <!-- Project 1 -->
+        <article class="mini-artifact" data-category="cloud">
+  <a
+    href="https://github.com/Maifleur/Maifleur.github.io/blob/main/Projects/Assignment%201%20Report.pdf"
+    target="_blank"
+    rel="noopener"
+    class="mini-poster"
+  >
+    <img src="images/industry-talk1.webp" alt="Creative Thinking talk poster preview" />
+  </a>
 
   <div>
     <div class="mini-meta">ASSIGNMENT 1 · TALK 1 · 5% · CLO1</div>
@@ -309,12 +297,27 @@
     </div>
 
     <p class="mini-text" id="miniArtifactText">
-      With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking which are critical thinking, creative thinking, mathematical thinking, scientific thinking, event photos, my study reflection, and a LinkedIn summary post.
+      With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking, event photos, my study reflection, and a LinkedIn summary post.
     </p>
 
     <div class="mini-actions">
-      <a href="Artifact/Assignment%201%20Report.pdf" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.82rem;">
+      <a
+        href="https://github.com/Maifleur/Maifleur.github.io/blob/main/Projects/Assignment%201%20Report.pdf"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-primary"
+        style="padding: 0.45rem 1rem; font-size: 0.82rem;"
+      >
         View Report
+      </a>
+      <a
+        href="https://www.linkedin.com/in/maifleur"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-secondary"
+        style="padding: 0.45rem 1rem; font-size: 0.82rem;"
+      >
+        LinkedIn Post
       </a>
     </div>
   </div>
@@ -323,7 +326,7 @@
 <script>
   (function () {
     const copyMap = {
-      contribution: "With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking which are critical thinking, creative thinking, mathematical thinking, scientific thinking, event photos, my study reflection, and a LinkedIn summary post.",
+      contribution: "With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking, event photos, my study reflection, and a LinkedIn summary post.",
       learning: "Creative thinking and metacognition help frame problems clearly, compare design choices, and connect data and software engineering concepts to real-world use.",
       next: "Keep using quick self-checks while studying and coding to verify assumptions and improve problem-solving habits."
     };
@@ -340,38 +343,6 @@
     });
   })();
 </script>
-
-        <div class="projects-grid">
-          <!-- Project 1 -->
-        <article class="mini-artifact" data-category="cloud">
-            <a href="Artifact/Assignment%201%20Report.pdf" target="_blank" rel="noopener" class="mini-poster">
-              <img src="images/industry-talk1.webp" alt="Creative Thinking talk poster preview" />
-            </a>
-
-            <div>
-              <div class="mini-meta">ASSIGNMENT 1 · TALK 1 · 5% · CLO1</div>
-              <h3 class="mini-title">Creative Thinking</h3>
-
-              <div class="mini-tabs" role="tablist">
-                <button class="mini-tab active" data-tab="contribution">Contribution</button>
-                <button class="mini-tab" data-tab="learning">Learning</button>
-                <button class="mini-tab" data-tab="next">Next Step</button>
-              </div>
-
-              <p class="mini-text" id="miniArtifactText">
-                With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking, event photos, my study reflection, and a LinkedIn summary post.
-              </p>
-
-              <div class="mini-actions">
-                <a href="Artifact/Assignment%201%20Report.pdf" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.82rem;">
-                  View Report
-                </a>
-                <a href="https://www.linkedin.com/in/maifleur" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 0.45rem 1rem; font-size: 0.82rem;">
-                  LinkedIn Post
-                </a>
-              </div>
-            </div>
-          </article>
 
           <!-- Project 2 -->
           <article class="project-card" data-category="cloud">
