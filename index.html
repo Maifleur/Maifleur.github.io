@@ -187,7 +187,7 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects">
+   <section id="projects">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Selected Works</span>
@@ -201,6 +201,143 @@
           <button class="filter-btn" data-filter="web">Web & UI</button>
           <button class="filter-btn" data-filter="cloud">Cloud & Systems</button>
         </div>
+
+        <style>
+  .mini-artifact {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    background: var(--bg-card);
+    border: var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--soft-shadow);
+    margin-bottom: 1.75rem;
+  }
+
+  .mini-poster {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: var(--card-border);
+    aspect-ratio: 3 / 4.2;
+  }
+
+  .mini-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mini-meta {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-pink);
+    margin-bottom: 0.25rem;
+  }
+
+  .mini-title {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+  }
+
+  .mini-tabs {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+  }
+
+  .mini-tab {
+    padding: 0.32rem 0.75rem;
+    border-radius: var(--radius-full);
+    border: var(--card-border);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mini-tab.active {
+    background: var(--accent-pink-soft);
+    color: var(--accent-pink);
+    border-color: var(--accent-pink);
+  }
+
+  .mini-text {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 1.15rem;
+  }
+
+  .mini-actions {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 720px) {
+    .mini-artifact {
+      grid-template-columns: 1fr;
+    }
+    .mini-poster {
+      max-width: 240px;
+    }
+  }
+</style>
+
+<article class="mini-artifact" data-category="cloud">
+  <a href="Artifact/Assignment%201%20Report.pdf" target="_blank" rel="noopener" class="mini-poster">
+    <img src="images/industry-talk1.webp" alt="Creative Thinking talk poster preview" />
+  </a>
+
+  <div>
+    <div class="mini-meta">ASSIGNMENT 1 · TALK 1 · 5% · CLO1</div>
+    <h3 class="mini-title">Creative Thinking</h3>
+
+    <div class="mini-tabs" role="tablist">
+      <button class="mini-tab active" data-tab="contribution">Contribution</button>
+      <button class="mini-tab" data-tab="learning">Learning</button>
+      <button class="mini-tab" data-tab="next">Next Step</button>
+    </div>
+
+    <p class="mini-text" id="miniArtifactText">
+      With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking which are critical thinking, creative thinking, mathematical thinking, scientific thinking, event photos, my study reflection, and a LinkedIn summary post.
+    </p>
+
+    <div class="mini-actions">
+      <a href="Artifact/Assignment%201%20Report.pdf" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.82rem;">
+        View Report
+      </a>
+    </div>
+  </div>
+</article>
+
+<script>
+  (function () {
+    const copyMap = {
+      contribution: "With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking which are critical thinking, creative thinking, mathematical thinking, scientific thinking, event photos, my study reflection, and a LinkedIn summary post.",
+      learning: "Creative thinking and metacognition help frame problems clearly, compare design choices, and connect data and software engineering concepts to real-world use.",
+      next: "Keep using quick self-checks while studying and coding to verify assumptions and improve problem-solving habits."
+    };
+
+    const buttons = document.querySelectorAll(".mini-tab");
+    const textNode = document.getElementById("miniArtifactText");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        textNode.textContent = copyMap[btn.getAttribute("data-tab")];
+      });
+    });
+  })();
+</script>
 
         <div class="projects-grid">
           <!-- Project 1 -->
