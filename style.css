@@ -613,7 +613,7 @@ section {
 }
 
 .project-thumb {
-  height: 90px;
+  height: 180px;
   background: var(--bg-secondary);
   border-bottom: var(--border-dashed);
   display: flex;
