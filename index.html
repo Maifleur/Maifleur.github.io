@@ -8,6 +8,149 @@
   <link rel="stylesheet" href="style.css" />
   <!-- Font Awesome for clean icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* Bigger Profile Locket + Click-to-Zoom */
+    .avatar-glass-card {
+      width: 310px;
+      height: 375px;
+      border-radius: 155px 155px 28px 28px;
+      padding: 1.75rem;
+    }
+
+    .avatar-img-box {
+      width: 190px;
+      height: 190px;
+    }
+
+    .avatar-inner {
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .avatar-inner.is-zoomed {
+      cursor: zoom-out;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 50%;
+      transform-origin: center center;
+      transform: scale(1);
+      transition: transform 0.28s ease;
+      display: block;
+    }
+
+    .avatar-inner.is-zoomed img {
+      transform: scale(1.65);
+    }
+
+    /* Project 1: Minimal Interactive Artifact Card */
+    .mini-artifact {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      background: var(--bg-card);
+      border: var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .mini-poster {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: var(--card-border);
+      aspect-ratio: 3 / 4.2;
+      background: var(--bg-secondary);
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .mini-poster.is-zoomed {
+      cursor: zoom-out;
+    }
+
+    .mini-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: center center;
+      transform: scale(1);
+      transition: transform 0.28s ease;
+    }
+
+    .mini-poster.is-zoomed img {
+      transform: scale(1.85);
+    }
+
+    .mini-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-pink);
+      margin-bottom: 0.25rem;
+    }
+
+    .mini-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .mini-tabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .mini-tab {
+      padding: 0.32rem 0.75rem;
+      border-radius: var(--radius-full);
+      border: var(--card-border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-tab.active {
+      background: var(--accent-pink-soft);
+      color: var(--accent-pink);
+      border-color: var(--accent-pink);
+    }
+
+    .mini-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 720px) {
+      .mini-artifact {
+        grid-template-columns: 1fr;
+      }
+      .mini-poster {
+        max-width: 240px;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -22,7 +165,7 @@
   <header class="header">
     <nav class="nav-container" aria-label="Primary Navigation">
       <a href="#home" class="logo">
-        <span class="logo-sparkle">✦</span> Maifleur
+        <span class="logo-sparkle">✦</span> Portfolio
       </a>
 
       <ul class="nav-links">
@@ -56,7 +199,7 @@
           </div>
 
           <h1 class="hero-title">
-            Hi, I'm <span class="gradient-text">Nurul Aliyyah Maisarah binti Zainudin</span>.<br />
+            Hi, I'm <span class="gradient-text">Nurul Aliyyah</span>.<br />
             Building thoughtful software & data solutions.
           </h1>
 
@@ -83,13 +226,13 @@
           <div class="avatar-glass-card">
             <div class="avatar-img-box">
               <div class="avatar-inner" id="avatarZoom" title="Click to zoom">
-  <img
-    src="images/profile%20photo.jpeg"
-    alt="Nurul Aliyyah profile photo"
-  />
-</div>
+                <img
+                  src="images/profile%20photo.jpeg"
+                  alt="Nurul Aliyyah profile photo"
+                />
+              </div>
             </div>
-            <h2 class="avatar-name">Nurul Aliyyah Maisarah binti Zainudin</h2>
+            <h2 class="avatar-name">Nurul Aliyyah</h2>
             <p class="avatar-tag">CS (Data Engineering) • UTM</p>
           </div>
 
@@ -186,133 +329,87 @@
     </section>
 
     <!-- Projects Section -->
- <style>
-  .mini-poster {
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    border: var(--card-border);
-    aspect-ratio: 3 / 4.2;
-    background: var(--bg-secondary);
-    cursor: zoom-in;
-    position: relative;
-  }
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Selected Works</span>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
 
-  .mini-poster.is-zoomed {
-    cursor: zoom-out;
-  }
+        <!-- Category Filter Buttons -->
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="Talk">Industry Talk</button>
+          <button class="filter-btn" data-filter="web">Web & UI</button>
+          <button class="filter-btn" data-filter="cloud">Cloud & Systems</button>
+        </div>
 
-  .mini-poster img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transform-origin: center center;
-    transform: scale(1);
-    transition: transform 0.28s ease;
-  }
+        <div class="projects-grid">
+          <!-- Project 1: Minimal Artifact Card -->
+          <article class="mini-artifact" data-category="Talk">
+            <div class="mini-poster" id="miniPosterZoom" title="Click to zoom">
+              <img src="images/industry-talk1.webp" alt="Creative Thinking talk poster preview" />
+            </div>
 
-  .mini-poster.is-zoomed img {
-    transform: scale(1.85);
-  }
-</style>
-          <!-- Project 1 -->
-      <article class="mini-artifact" data-category="cloud">
-  <div class="mini-poster" id="miniPosterZoom" title="Click to zoom">
-    <img src="images/industry-talk1.webp" alt="Creative Thinking talk poster preview" />
-  </div>
+            <div>
+              <div class="mini-meta">ASSIGNMENT 1 · TALK 1 · 5% · CLO1</div>
+              <h3 class="mini-title">Creative Thinking</h3>
 
-  <div>
-    <div class="mini-meta">ASSIGNMENT 1 · TALK 1 · 5% · CLO1</div>
-    <h3 class="mini-title">Creative Thinking</h3>
+              <div class="mini-tabs" role="tablist">
+                <button class="mini-tab active" data-tab="contribution">Contribution</button>
+                <button class="mini-tab" data-tab="learning">Learning</button>
+                <button class="mini-tab" data-tab="next">Next Step</button>
+              </div>
 
-    <div class="mini-tabs" role="tablist">
-      <button class="mini-tab active" data-tab="contribution">Contribution</button>
-      <button class="mini-tab" data-tab="learning">Learning</button>
-      <button class="mini-tab" data-tab="next">Next Step</button>
-    </div>
+              <p class="mini-text" id="miniArtifactText">
+                With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking, event photos, my study reflection, and a LinkedIn summary post.
+              </p>
 
-    <p class="mini-text" id="miniArtifactText">
-      With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking, event photos, my study reflection, and a LinkedIn summary post.
-    </p>
+              <div class="mini-actions">
+                <a
+                  href="https://github.com/Maifleur/Maifleur.github.io/blob/main/Projects/Assignment%201%20Report.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-primary"
+                  style="padding: 0.45rem 1rem; font-size: 0.82rem;"
+                >
+                  View Report
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/maifleur"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-secondary"
+                  style="padding: 0.45rem 1rem; font-size: 0.82rem;"
+                >
+                  LinkedIn Post
+                </a>
+              </div>
+            </div>
+          </article>
 
-    <div class="mini-actions">
-      <a
-        href="https://github.com/Maifleur/Maifleur.github.io/blob/main/Projects/Assignment%201%20Report.pdf"
-        target="_blank"
-        rel="noopener"
-        class="btn btn-primary"
-        style="padding: 0.45rem 1rem; font-size: 0.82rem;"
-      >
-        View Report
-      </a>
-      <a
-        href="https://www.linkedin.com/in/maifleur"
-        target="_blank"
-        rel="noopener"
-        class="btn btn-secondary"
-        style="padding: 0.45rem 1rem; font-size: 0.82rem;"
-      >
-        LinkedIn Post
-      </a>
-    </div>
-  </div>
-</article>
-
-<script>
-  (function () {
-    // Reflection tabs
-    const copyMap = {
-      contribution: "With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking, event photos, my study reflection, and a LinkedIn summary post.",
-      learning: "Creative thinking and metacognition help frame problems clearly, compare design choices, and connect data and software engineering concepts to real-world use.",
-      next: "Keep using quick self-checks while studying and coding to verify assumptions and improve problem-solving habits."
-    };
-
-    const buttons = document.querySelectorAll(".mini-tab");
-    const textNode = document.getElementById("miniArtifactText");
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        textNode.textContent = copyMap[btn.getAttribute("data-tab")];
-      });
-    });
-
-    // Click-to-zoom & pan on poster image
-    const posterBox = document.getElementById("miniPosterZoom");
-    const posterImg = posterBox ? posterBox.querySelector("img") : null;
-
-    if (posterBox && posterImg) {
-      posterBox.addEventListener("click", (e) => {
-        const isZoomed = posterBox.classList.toggle("is-zoomed");
-        if (!isZoomed) {
-          posterImg.style.transformOrigin = "center center";
-        } else {
-          const rect = posterBox.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 100;
-          const y = ((e.clientY - rect.top) / rect.height) * 100;
-          posterImg.style.transformOrigin = `${x}% ${y}%`;
-        }
-      });
-
-      posterBox.addEventListener("mousemove", (e) => {
-        if (!posterBox.classList.contains("is-zoomed")) return;
-        const rect = posterBox.getBoundingClientRect();
-        const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-        const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-        posterImg.style.transformOrigin = `${x}% ${y}%`;
-      });
-
-      posterBox.addEventListener("mouseleave", () => {
-        if (posterBox.classList.contains("is-zoomed")) {
-          posterBox.classList.remove("is-zoomed");
-          posterImg.style.transformOrigin = "center center";
-        }
-      });
-    }
-  })();
-</script>
           <!-- Project 2 -->
+          <article class="project-card" data-category="software">
+            <div class="project-thumb">🎓</div>
+            <div class="project-body">
+              <h3 class="project-title">Co-Curricular Merit Evaluator</h3>
+              <p class="project-desc">
+                A rule-based console evaluation system built in C++ to compute student merit points, leadership bursaries, and recognition tiers accurately.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">C++</span>
+                <span class="project-tag">Algorithms</span>
+                <span class="project-tag">CLI</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Maifleur" target="_blank" rel="noopener" class="project-link">
+                  <i class="fa-brands fa-github"></i> GitHub Profile
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
           <article class="project-card" data-category="cloud">
             <div class="project-thumb">🅿️</div>
             <div class="project-body">
@@ -333,7 +430,7 @@
             </div>
           </article>
 
-          <!-- Project 3 -->
+          <!-- Project 4 -->
           <article class="project-card" data-category="web">
             <div class="project-thumb">🌸</div>
             <div class="project-body">
@@ -476,7 +573,7 @@
     </div>
   </footer>
 
-  <!-- Interactive Scripts (Theme Toggle, Project Filter & Form Feedback) -->
+  <!-- Interactive Scripts -->
   <script>
     // 1. Light / Dark Theme Toggle
     const themeToggle = document.getElementById('themeToggle');
@@ -491,9 +588,9 @@
       localStorage.setItem('portfolio-theme', nextTheme);
     });
 
-    // 2. Project Category Filtering
+    // 2. Project Category Filtering (supports both .project-card and .mini-artifact)
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
+    const projectItems = document.querySelectorAll('.projects-grid > article');
 
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -501,18 +598,73 @@
         btn.classList.add('active');
 
         const filter = btn.getAttribute('data-filter');
-        projectCards.forEach((card) => {
-          const category = card.getAttribute('data-category');
+        projectItems.forEach((item) => {
+          const category = item.getAttribute('data-category');
           if (filter === 'all' || category === filter) {
-            card.style.display = 'flex';
+            item.style.display = item.classList.contains('mini-artifact') ? 'grid' : 'flex';
           } else {
-            card.style.display = 'none';
+            item.style.display = 'none';
           }
         });
       });
     });
 
-    // 3. Contact Form Submission Feedback
+    // 3. Project 1 Reflection Tabs
+    const copyMap = {
+      contribution: "With Group S04–G2, I helped create a poster report on Dr. Zahari Othman’s talk on creative thinking, covering the four types of thinking, event photos, my study reflection, and a LinkedIn summary post.",
+      learning: "Creative thinking and metacognition help frame problems clearly, compare design choices, and connect data and software engineering concepts to real-world use.",
+      next: "Keep using quick self-checks while studying and coding to verify assumptions and improve problem-solving habits."
+    };
+
+    const miniTabs = document.querySelectorAll('.mini-tab');
+    const miniArtifactText = document.getElementById('miniArtifactText');
+
+    miniTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        miniTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        miniArtifactText.textContent = copyMap[tab.getAttribute('data-tab')];
+      });
+    });
+
+    // 4. Reusable Click-to-Zoom & Pan Helper (Profile Photo + Project 1 Poster)
+    function enableClickZoom(boxId) {
+      const box = document.getElementById(boxId);
+      const img = box ? box.querySelector('img') : null;
+      if (!box || !img) return;
+
+      box.addEventListener('click', (e) => {
+        const isZoomed = box.classList.toggle('is-zoomed');
+        if (!isZoomed) {
+          img.style.transformOrigin = 'center center';
+        } else {
+          const rect = box.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          img.style.transformOrigin = `${x}% ${y}%`;
+        }
+      });
+
+      box.addEventListener('mousemove', (e) => {
+        if (!box.classList.contains('is-zoomed')) return;
+        const rect = box.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        img.style.transformOrigin = `${x}% ${y}%`;
+      });
+
+      box.addEventListener('mouseleave', () => {
+        if (box.classList.contains('is-zoomed')) {
+          box.classList.remove('is-zoomed');
+          img.style.transformOrigin = 'center center';
+        }
+      });
+    }
+
+    enableClickZoom('avatarZoom');
+    enableClickZoom('miniPosterZoom');
+
+    // 5. Contact Form Submission Feedback
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
 
