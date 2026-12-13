@@ -1,483 +1,444 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maifleur E-Portfolio</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        pastel: {
-                            purple: '#e9d5ff', // Soft lavender
-                            purpleDark: '#c084fc',
-                            pink: '#fbcfe8',   // Soft blush
-                            pinkDark: '#f472b6',
-                            mint: '#ccfbf1',   // Soft mint
-                            mintDark: '#2dd4bf',
-                            cream: '#fafaf9',
-                            darkBg: '#0f111a',  // Deep plum/navy dark background
-                            darkCard: '#1a1d2d',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'float-delayed': 'float 6s ease-in-out 3s infinite',
-                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-12px)' },
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
-                            '50%': { opacity: '0.9', transform: 'scale(1.05)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Google Font Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-        }
-        .dark .glass-card {
-            background: rgba(26, 29, 45, 0.65);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .pastel-gradient-text {
-            background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #14b8a6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .pastel-glow {
-            box-shadow: 0 10px 30px -10px rgba(192, 132, 252, 0.3);
-        }
-        .dark .pastel-glow {
-            box-shadow: 0 10px 30px -10px rgba(192, 132, 252, 0.15);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Computer Science & Data Engineering</title>
+  <!-- Link to your Coquette & Editorial Pastel CSS file -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome for clean icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
-<body class="bg-[#fcfbfe] text-slate-800 dark:bg-pastel-darkBg dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-purple-200 dark:selection:bg-purple-900/40">
+<body>
 
-    <!-- Header / Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-card transition-all duration-300 border-b border-purple-100/50 dark:border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Logo -->
-                <a href="#hero" class="text-xl font-bold tracking-tight flex items-center gap-2 group">
-                    <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-300 via-pink-300 to-teal-200 dark:from-purple-600 dark:via-pink-500 dark:to-teal-400 flex items-center justify-center text-slate-800 dark:text-white shadow-sm group-hover:scale-105 transition-transform">✨</span>
-                    <span class="pastel-gradient-text font-extrabold text-lg">Maifleur</span>
+  <!-- Decorative Pastel Aura Blobs -->
+  <div class="background-decorations" aria-hidden="true">
+    <div class="blur-orb orb-1"></div>
+    <div class="blur-orb orb-2"></div>
+    <div class="blur-orb orb-3"></div>
+  </div>
+
+  <!-- Floating Ribbon Header -->
+  <header class="header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#home" class="logo">
+        <span class="logo-sparkle">✦</span> Portfolio
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#journey" class="nav-link">Journey</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Dark or Light Mode">
+          <i class="fa-solid fa-moon icon-moon"></i>
+          <i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+        <a href="#contact" class="btn btn-primary" style="padding: 0.5rem 1.15rem; font-size: 0.85rem;">
+          Say Hi ♡
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge-pill">
+            <span class="badge-dot"></span>
+            Open to Internships & Collaborations
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Nurul Aliyyah</span>.<br />
+            Building thoughtful software & data solutions.
+          </h1>
+
+          <p class="hero-subtitle">
+            Computer Science (Data Engineering) student passionate about turning complex logic, cloud infrastructure, and clean code into aesthetic, human-centered digital experiences.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> View My Work
+            </a>
+            <a href="#about" class="btn btn-secondary">
+              More About Me
+            </a>
+          </div>
+        </div>
+
+        <!-- Arch Locket Avatar Card -->
+        <div class="hero-avatar-wrapper">
+          <div class="floating-card float-1">
+            <span>☁️</span> Cloud & Data
+          </div>
+
+          <div class="avatar-glass-card">
+            <div class="avatar-img-box">
+              <div class="avatar-inner">
+                <img
+                  src="profile.jpg"
+                  alt="Nurul Aliyyah profile photo"
+                  style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 50%;"
+                />
+              </div>
+            </div>
+            <h2 class="avatar-name">Nurul Aliyyah</h2>
+            <p class="avatar-tag">CS (Data Engineering) • UTM</p>
+          </div>
+
+          <div class="floating-card float-2">
+            <span>🎀</span> Clean Code
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Stats Section -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Introduction</span>
+          <h2 class="section-title">A Little About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <p class="about-text">
+              I am currently pursuing a <strong>Bachelor of Computer Science (Data Engineering)</strong> at Universiti Teknologi Malaysia (UTM). I love bridging analytical problem-solving—from C++ algorithms and digital logic to cloud architecture—with clean, intuitive user interfaces.
+            </p>
+            <p class="about-text" style="margin-bottom: 0;">
+              When I'm not debugging code or designing system workflows, you'll find me organizing student club initiatives, exploring UI/UX aesthetics, or documenting my learning journey on GitHub.
+            </p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-number">10+</div>
+              <div class="stat-label">Academic & Dev Projects</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">5+</div>
+              <div class="stat-label">Core Languages</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">AWS</div>
+              <div class="stat-label">Cloud Foundations</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Detail-Oriented</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Toolkit</span>
+          <h2 class="section-title">Tech Stack & Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon-wrap"><i class="fa-solid fa-code"></i></div>
+            <div class="skill-name">C++</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap"><i class="fa-brands fa-java"></i></div>
+            <div class="skill-name">Java</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap"><i class="fa-brands fa-python"></i></div>
+            <div class="skill-name">Python</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap"><i class="fa-brands fa-html5"></i></div>
+            <div class="skill-name">HTML5 & CSS3</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap"><i class="fa-brands fa-js"></i></div>
+            <div class="skill-name">JavaScript</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap"><i class="fa-brands fa-aws"></i></div>
+            <div class="skill-name">AWS Cloud</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap"><i class="fa-solid fa-database"></i></div>
+            <div class="skill-name">SQL & Data</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap"><i class="fa-brands fa-git-alt"></i></div>
+            <div class="skill-name">Git & GitHub</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Selected Works</span>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="software">Software & Logic</button>
+          <button class="filter-btn" data-filter="web">Web & UI</button>
+          <button class="filter-btn" data-filter="cloud">Cloud & Systems</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card" data-category="software">
+            <div class="project-thumb">🎓</div>
+            <div class="project-body">
+              <h3 class="project-title">Co-Curricular Merit Evaluator</h3>
+              <p class="project-desc">
+                A rule-based console evaluation system built in C++ to compute student merit points, leadership bursaries, and recognition tiers accurately.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">C++</span>
+                <span class="project-tag">Algorithms</span>
+                <span class="project-tag">CLI</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Maifleur" target="_blank" rel="noopener" class="project-link">
+                  <i class="fa-brands fa-github"></i> GitHub Profile
                 </a>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center space-x-7 text-xs sm:text-sm font-medium">
-                    <a href="#about" class="hover:text-purple-600 dark:hover:text-purple-300 transition-colors">About</a>
-                    <a href="#skills" class="hover:text-purple-600 dark:hover:text-purple-300 transition-colors">Skills</a>
-                    <a href="#projects" class="hover:text-purple-600 dark:hover:text-purple-300 transition-colors">Projects</a>
-                    <a href="#timeline" class="hover:text-purple-600 dark:hover:text-purple-300 transition-colors">Timeline</a>
-                    <a href="#contact" class="hover:text-purple-600 dark:hover:text-purple-300 transition-colors">Contact</a>
-                </nav>
-
-                <!-- Actions (Theme Toggle & Mobile Menu Button) -->
-                <div class="flex items-center space-x-3">
-                    <button id="themeToggle" aria-label="Toggle Theme" class="p-2.5 rounded-2xl bg-purple-50 dark:bg-slate-800 text-purple-600 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-slate-700 transition-all shadow-sm">
-                        <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
-                    </button>
-                    <button id="mobileMenuBtn" aria-label="Open Mobile Menu" class="md:hidden p-2.5 rounded-2xl bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                        <i class="fa-solid fa-bars text-base"></i>
-                    </button>
-                </div>
+              </div>
             </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card" data-category="cloud">
+            <div class="project-thumb">🅿️</div>
+            <div class="project-body">
+              <h3 class="project-title">Smart Campus Parking System</h3>
+              <p class="project-desc">
+                End-to-end system architecture and workflow design for automated university parking allocation, real-time occupancy tracking, and cloud integration.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">System Design</span>
+                <span class="project-tag">AWS Concepts</span>
+                <span class="project-tag">Flowcharts</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Maifleur" target="_blank" rel="noopener" class="project-link">
+                  <i class="fa-solid fa-file-lines"></i> Case Study
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card" data-category="web">
+            <div class="project-thumb">🌸</div>
+            <div class="project-body">
+              <h3 class="project-title">Pastel Editorial Portfolio</h3>
+              <p class="project-desc">
+                A responsive personal portfolio template crafted with semantic HTML5, custom CSS variables, theme persistence, and interactive project filtering.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">HTML5</span>
+                <span class="project-tag">CSS3</span>
+                <span class="project-tag">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="#home" class="project-link">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Preview
+                </a>
+                <a href="https://github.com/Maifleur" target="_blank" rel="noopener" class="project-link">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey / Education Timeline -->
+    <section id="journey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Milestones</span>
+          <h2 class="section-title">Education & Experience</h2>
         </div>
 
-        <!-- Mobile Nav Menu -->
-        <div id="mobileMenu" class="hidden md:hidden border-b border-purple-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-6 pt-3 pb-6 space-y-3">
-            <a href="#about" class="mobile-nav-link block text-sm font-medium hover:text-purple-500 py-1.5">🌸 About</a>
-            <a href="#skills" class="mobile-nav-link block text-sm font-medium hover:text-purple-500 py-1.5">⚡ Skills</a>
-            <a href="#projects" class="mobile-nav-link block text-sm font-medium hover:text-purple-500 py-1.5">💻 Projects</a>
-            <a href="#timeline" class="mobile-nav-link block text-sm font-medium hover:text-purple-500 py-1.5">📖 Timeline</a>
-            <a href="#contact" class="mobile-nav-link block text-sm font-medium hover:text-purple-500 py-1.5">💌 Contact</a>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="timeline-year">2026 — Present</span>
+              <h3 class="timeline-title">B.Sc. Computer Science (Data Engineering)</h3>
+              <p class="timeline-subtitle">Universiti Teknologi Malaysia (UTM)</p>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Focusing on Data Engineering, Cloud Computing (AWS), Discrete Structures, Digital Logic, and Structured Programming in C++.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="timeline-year">2025 — 2026</span>
+              <h3 class="timeline-title">Matriculation Programme (Computer Science)</h3>
+              <p class="timeline-subtitle">Ministry of Education Malaysia</p>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Built strong foundations in Java object-oriented programming, algorithms, data representation, and analytical problem-solving.
+              </p>
+            </div>
+          </div>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <!-- Main Content Container -->
-    <main class="flex-grow pt-16">
-
-        <!-- Hero Section -->
-        <section id="hero" class="min-h-[90vh] flex items-center justify-center relative overflow-hidden py-16 px-4 sm:px-6 lg:px-8">
-            <!-- Decorative Pastel Orbs -->
-            <div class="absolute top-12 left-10 w-72 h-72 bg-purple-200/50 dark:bg-purple-900/20 rounded-full blur-3xl pointer-events-none animate-float"></div>
-            <div class="absolute bottom-12 right-10 w-80 h-80 bg-pink-200/50 dark:bg-pink-900/20 rounded-full blur-3xl pointer-events-none animate-float-delayed"></div>
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-teal-100/40 dark:bg-teal-900/15 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="max-w-4xl mx-auto text-center relative z-10">
-                <!-- Status Tag -->
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-semibold mb-6 border border-purple-200 dark:border-purple-800/60 shadow-sm animate-pulse-glow">
-                    <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
-                    Available for projects & opportunities
-                </div>
-
-                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-                    NURUL ALIYYAH MAISARAH BINTI ZAINUDIN <br class="hidden sm:inline" />
-                    <span class="pastel-gradient-text">student of Computer Science (Data Engineering) at UTM</span> ✨
-                </h1>
-
-                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-                    Hi! I'm <strong class="font-semibold text-slate-900 dark:text-white">Nurul Aliyyah Maisarah binti Zainudin</strong>, an aspiring student of Computer Science (Data Engineering) at University Technology Malaysia (UTM)
-                 
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap justify-center gap-4">
-                    <a href="#projects" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold transition-all duration-300 shadow-lg shadow-purple-500/20 hover:scale-[1.02] flex items-center gap-2 text-sm">
-                        View Projects <i class="fa-solid fa-arrow-down text-xs"></i>
-                    </a>
-                    <a href="#contact" class="px-7 py-3.5 rounded-2xl glass-card hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition-all duration-300 flex items-center gap-2 text-sm border border-slate-200 dark:border-slate-700 hover:scale-[1.02]">
-                        Say Hello <i class="fa-regular fa-paper-plane text-xs"></i>
-                    </a>
-                </div>
-
-                <!-- Social Links -->
-                <div class="flex justify-center space-x-6 mt-12">
-                    <a href="https://https://maifleur.github.io" target="_blank" rel="noopener" aria-label="GitHub" class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 shadow-sm flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-300 hover:scale-110 transition-all">
-                        <i class="fa-brands fa-github"></i>
-                    </a>
-                    <a href="www.linkedin.com/in/Maifleur" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 shadow-sm flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-300 hover:scale-110 transition-all">
-                        <i class="fa-brands fa-linkedin"></i>
-                    </a>
-                    <a href="https://t.me/maifleurly" target="_blank" rel="noopener" aria-label="Telegram" class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 shadow-sm flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-300 hover:scale-110 transition-all">
-                        <i class="fa-brands fa-x-twitter"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="py-20 bg-purple-50/40 dark:bg-slate-900/40">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-14">
-                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 bg-purple-100 dark:bg-purple-950 px-3 py-1 rounded-full">About Me</span>
-                    <h2 class="text-3xl font-extrabold tracking-tight mt-3">Passionate, Curious & Detail-Oriented</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-                    <!-- Profile Card -->
-                    <div class="flex justify-center">
-                        <div class="relative group">
-                            <div class="absolute -inset-1.5 bg-gradient-to-r from-purple-300 via-pink-300 to-teal-300 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-500"></div>
-                            <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl overflow-hidden border-2 border-white dark:border-slate-800 bg-white dark:bg-slate-800 p-2">
-                                <img src="https://ibb.co/4wHxjRjn" class="w-full h-full object-cover rounded-2xl">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Text Bio & Quick Stats -->
-                    <div class="space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
-                        <p>
-                            Hello! I’m a Computer Science (Data Engineering) student at University Technology Malaysia. with a strong passion for software development, data systems, and innovation. Dedicated to continuous learning, building smart solutions, and empowering peers through collaborative tech projects and community engagement.
-                        </p>
-                        <p>
-                            When I'm not coding, I'm exploring modern UI patterns, reading tech blogs, or contributing to open-source software.
-                        </p>
-                        
-                        <div class="pt-4 grid grid-cols-2 gap-4">
-                            <div class="glass-card p-4 rounded-2xl border border-purple-100 dark:border-slate-800 text-center">
-                                <span class="text-2xl font-extrabold text-purple-600 dark:text-purple-400">2+</span>
-                                <span class="block text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Years Coding</span>
-                            </div>
-                            <div class="glass-card p-4 rounded-2xl border border-pink-100 dark:border-slate-800 text-center">
-                                <span class="text-2xl font-extrabold text-pink-500 dark:text-pink-400">0</span>
-                                <span class="block text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Projects Built</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Tech Stack / Skills Section -->
-        <section id="skills" class="py-20">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-14">
-                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400 bg-teal-100 dark:bg-teal-950 px-3 py-1 rounded-full">Skills</span>
-                    <h2 class="text-3xl font-extrabold tracking-tight mt-3">Tech Stack & Tooling</h2>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">
-                    <!-- Java -->
-                    <div class="glass-card p-5 rounded-2xl hover:scale-[1.03] transition-transform duration-300 text-center flex flex-col items-center justify-center border border-purple-100/60 dark:border-slate-800 shadow-sm">
-                        <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950/60 flex items-center justify-center mb-3 text-amber-600 dark:text-amber-400 text-2xl">
-                            <i class="fa-brands fa-java"></i>
-                        </div>
-                        <span class="font-bold text-sm text-slate-800 dark:text-slate-200">Java</span>
-                    </div>
-
-                    <!-- AWS -->
-                    <div class="glass-card p-5 rounded-2xl hover:scale-[1.03] transition-transform duration-300 text-center flex flex-col items-center justify-center border border-purple-100/60 dark:border-slate-800 shadow-sm">
-                        <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-950/60 flex items-center justify-center mb-3 text-orange-500 dark:text-orange-400 text-2xl">
-                            <i class="fa-brands fa-aws"></i>
-                        </div>
-                        <span class="font-bold text-sm text-slate-800 dark:text-slate-200">AWS</span>
-                    </div>
-
-
-                    <!-- Figma / Design -->
-                    <div class="glass-card p-5 rounded-2xl hover:scale-[1.03] transition-transform duration-300 text-center flex flex-col items-center justify-center border border-purple-100/60 dark:border-slate-800 shadow-sm">
-                        <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/60 flex items-center justify-center mb-3 text-purple-500 dark:text-purple-400 text-2xl">
-                            <i class="fa-brands fa-figma"></i>
-                        </div>
-                        <span class="font-bold text-sm text-slate-800 dark:text-slate-200">Figma</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-                    <!-- Project Card 1 -->
-                    <div class="project-card glass-card rounded-3xl overflow-hidden border border-purple-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 group" data-category="software" data-title="Industry Talk" data-desc="High-performance data structure engine written in C++ for shortest-path graph calculations." data-tech="C++, Algorithms">
-                        <div class="relative overflow-hidden">
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-lg font-bold mb-2 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">Industrial talk</h3>
-                            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
-                                A better understanding of industrial talk
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-6">
-                            </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-purple-100/60 dark:border-slate-800">
-                                <button class="open-modal-btn text-xs font-bold text-teal-600 dark:text-teal-400 hover:underline flex items-center gap-1">
-                                    <i class="fa-solid fa-eye text-xs"></i> Quick View
-                                </button>
-                                <a href="https://github.com" target="_blank" rel="noopener" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center gap-1">
-                                    <i class="fa-brands fa-github"></i> Code
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Timeline Section -->
-        <section id="timeline" class="py-20">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-14">
-                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 bg-purple-100 dark:bg-purple-950 px-3 py-1 rounded-full">Journey</span>
-                    <h2 class="text-3xl font-extrabold tracking-tight mt-3">Education & Milestones</h2>
-                </div>
-
-                <div class="relative border-l-2 border-purple-200 dark:border-slate-800 ml-4 md:ml-32 space-y-10">
-                    <!-- Item 1 -->
-                    <div class="relative pl-8">
-                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 shadow-md"></div>
-                        <span class="text-xs font-bold text-purple-600 dark:text-purple-400 tracking-wide uppercase">2019 - 2021</span>
-                        <h3 class="text-lg font-bold mt-1">Pure Science</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-2">SMK Sultan Ahmad</p>
-                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                        
-                    </div>
-
-                    <!-- Item 2 -->
-                    <div class="relative pl-8">
-                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gradient-to-r from-pink-400 to-teal-400 shadow-md"></div>
-                        <span class="text-xs font-bold text-pink-600 dark:text-pink-400 tracking-wide uppercase">2024 - 2026</span>
-                        <h3 class="text-lg font-bold mt-1">Physical Science </h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-2">Pahang Matriculation College<s</p>
-                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                    
-                        </p>
-                    </div>
-                     <!-- Item 3 -->
-                    <div class="relative pl-8">
-                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 shadow-md"></div>
-                        <span class="text-xs font-bold text-purple-600 dark:text-purple-400 tracking-wide uppercase">2019 - 2021</span>
-                        <h3 class="text-lg font-bold mt-1">Banchelor of Computer Science (Data Engineering) with Hons.</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-2">University Technology Malaysia(UTM)</p>
-                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                        
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-20 bg-purple-50/40 dark:bg-slate-900/40">
-            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <span class="text-xs font-bold uppercase tracking-wider text-pink-600 dark:text-pink-400 bg-pink-100 dark:bg-pink-950 px-3 py-1 rounded-full">Contact</span>
-                    <h2 class="text-3xl font-extrabold tracking-tight mt-3">Let's Connect 💌</h2>
-                </div>
-
-                <div class="glass-card rounded-3xl p-6 sm:p-10 border border-purple-100 dark:border-slate-800 shadow-xl">
-                    <div id="formAlert" class="hidden mb-6 p-4 rounded-2xl text-xs sm:text-sm font-semibold text-center transition-all"></div>
-
-                    <form id="contactForm" class="space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="name" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-600 dark:text-slate-300">Name</label>
-                                <input type="text" id="name" required class="w-full px-4 py-3 rounded-2xl border border-purple-100 dark:border-slate-700 bg-white/70 dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-400 text-sm transition-all" placeholder="Your name">
-                            </div>
-                            <div>
-                                <label for="email" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-600 dark:text-slate-300">Email</label>
-                                <input type="email" id="email" required class="w-full px-4 py-3 rounded-2xl border border-purple-100 dark:border-slate-700 bg-white/70 dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-400 text-sm transition-all" placeholder="hello@example.com">
-                            </div>
-                        </div>
-                        <div>
-                            <label for="message" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-600 dark:text-slate-300">Message</label>
-                            <textarea id="message" rows="4" required class="w-full px-4 py-3 rounded-2xl border border-purple-100 dark:border-slate-700 bg-white/70 dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-400 text-sm transition-all" placeholder="Write your message..."></textarea>
-                        </div>
-                        <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-500 via-pink-500 to-teal-400 hover:opacity-95 text-white font-bold transition-all shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 text-sm">
-                            Send Message ✨
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Interactive Project Modal -->
-    <div id="projectModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm transition-opacity duration-300">
-        <div class="glass-card bg-white dark:bg-slate-900 max-w-lg w-full rounded-3xl p-6 border border-purple-100 dark:border-slate-800 shadow-2xl relative animate-scale-up">
-            <button id="closeModal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h3 id="modalTitle" class="text-xl font-extrabold mb-2 text-slate-900 dark:text-white"></h3>
-            <div id="modalTech" class="flex flex-wrap gap-1.5 mb-4"></div>
-            <p id="modalDesc" class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6"></p>
-            <div class="flex justify-end gap-3">
-                <button id="modalCloseBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">Close</button>
-            </div>
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Send a Little Note</h2>
         </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 1rem;">
+              Let's Connect!
+            </h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.75rem;">
+              Whether you have a project idea, study group inquiry, or just want to say hello, my inbox is always open.
+            </p>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-text">
+                <h4>Email</h4>
+                <p><a href="mailto:liyyasara@gmail.com" style="color: inherit; text-decoration: none;">liyyasara@gmail.com</a></p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+              <div class="contact-text">
+                <h4>GitHub</h4>
+                <p><a href="https://github.com/Maifleur" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">github.com/Maifleur</a></p>
+              </div>
+            </div>
+
+            <div class="contact-item" style="margin-bottom: 0;">
+              <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+              <div class="contact-text">
+                <h4>LinkedIn</h4>
+                <p><a href="https://www.linkedin.com/in/maifleur" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">linkedin.com/in/maifleur</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="name" class="form-label">Your Name</label>
+                <input type="text" id="name" class="form-input" placeholder="e.g., Alya Faqihah" required />
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="you@example.com" required />
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" class="form-textarea" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+
+              <div id="formStatus" class="form-status" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">
+        Crafted with <span class="footer-heart">♡</span> by Nurul Aliyyah • &copy; 2026
+      </p>
     </div>
+  </footer>
 
-    <!-- Footer -->
-    <footer class="border-t border-purple-100/60 dark:border-slate-800/80 py-8 bg-white/50 dark:bg-slate-900/50">
-        <div class="max-w-6xl mx-auto px-4 text-center text-slate-500 dark:text-slate-400 text-xs">
-            <p>© <span id="currentYear"></span> Nurul Aliyyah Maisarah binti Zainudin | Bachelor of Computer Science (Data Engineering) with Hons. </p>
-        </div>
-    </footer>
+  <!-- Interactive Scripts (Theme Toggle, Project Filter & Form Feedback) -->
+  <script>
+    // 1. Light / Dark Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlElement = document.documentElement;
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+    htmlElement.setAttribute('data-theme', savedTheme);
 
-    <!-- Interactive Script -->
-    <script>
-        // Set dynamic year
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = htmlElement.getAttribute('data-theme');
+      const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+      htmlElement.setAttribute('data-theme', nextTheme);
+      localStorage.setItem('portfolio-theme', nextTheme);
+    });
 
-        // Theme Toggle Logic
-        const themeToggleBtn = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-            themeIcon.classList.replace('fa-moon', 'fa-sun');
-        } else {
-            document.documentElement.classList.remove('dark');
-            themeIcon.classList.replace('fa-sun', 'fa-moon');
-        }
+    // 2. Project Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
 
-        themeToggleBtn.addEventListener('click', () => {
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.theme = 'light';
-                themeIcon.classList.replace('fa-sun', 'fa-moon');
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.theme = 'dark';
-                themeIcon.classList.replace('fa-moon', 'fa-sun');
-            }
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
         });
+      });
+    });
 
-        // Mobile Nav Logic
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        document.querySelectorAll('.mobile-nav-link').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
+    // 3. Contact Form Submission Feedback
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
 
-        // Project Filter Logic
-        const filterBtns = document.querySelectorAll('.project-filter-btn');
-        const projectCards = document.querySelectorAll('.project-card');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const senderName = document.getElementById('name').value.trim();
+      formStatus.textContent = `Thank you, ${senderName}! Your message has been received ♡`;
+      formStatus.classList.add('success');
+      contactForm.reset();
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const filter = btn.getAttribute('data-filter');
-
-                filterBtns.forEach(b => {
-                    b.classList.remove('bg-gradient-to-r', 'from-purple-500', 'to-pink-500', 'text-white', 'shadow-md');
-                });
-                btn.classList.add('bg-gradient-to-r', 'from-purple-500', 'to-pink-500', 'text-white', 'shadow-md');
-
-                projectCards.forEach(card => {
-                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                        card.classList.remove('hidden');
-                    } else {
-                        card.classList.add('hidden');
-                    }
-                });
-            });
-        });
-
-        // Project Quick View Modal
-        const modal = document.getElementById('projectModal');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalDesc = document.getElementById('modalDesc');
-        const modalTech = document.getElementById('modalTech');
-        const closeModal = document.getElementById('closeModal');
-        const modalCloseBtn = document.getElementById('modalCloseBtn');
-
-        document.querySelectorAll('.open-modal-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const card = e.target.closest('.project-card');
-                modalTitle.textContent = card.getAttribute('data-title');
-                modalDesc.textContent = card.getAttribute('data-desc');
-                
-                // Tech tags
-                const techs = card.getAttribute('data-tech').split(',');
-                modalTech.innerHTML = techs.map(t => `<span class="px-2.5 py-1 text-[11px] rounded-full bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-semibold">${t.trim()}</span>`).join('');
-
-                modal.classList.remove('hidden');
-            });
-        });
-
-        [closeModal, modalCloseBtn].forEach(el => {
-            el.addEventListener('click', () => modal.classList.add('hidden'));
-        });
-
-        // Form Validation & Toast Notification
-        const contactForm = document.getElementById('contactForm');
-        const formAlert = document.getElementById('formAlert');
-
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            formAlert.classList.remove('hidden', 'bg-rose-100', 'text-rose-700');
-            formAlert.classList.add('bg-teal-100', 'dark:bg-teal-950', 'text-teal-800', 'dark:text-teal-200');
-            formAlert.textContent = "Thank you! Your message has been received ✨";
-
-            contactForm.reset();
-            setTimeout(() => formAlert.classList.add('hidden'), 5000);
-        });
-    </script>
-</body>
-</html>
+      setTimeout(() => {
+        formStatus.classList.remove('success');
+      }, 5000);
+    });
+  </script>
 </body>
 </html>
