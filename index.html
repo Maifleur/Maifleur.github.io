@@ -4,153 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio — Computer Science & Data Engineering</title>
-  <!-- Link to your Coquette & Editorial Pastel CSS file -->
   <link rel="stylesheet" href="style.css" />
-  <!-- Font Awesome for clean icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <style>
-    /* Bigger Profile Locket + Click-to-Zoom */
-    .avatar-glass-card {
-      width: 310px;
-      height: 375px;
-      border-radius: 155px 155px 28px 28px;
-      padding: 1.75rem;
-    }
-
-    .avatar-img-box {
-      width: 190px;
-      height: 190px;
-    }
-
-    .avatar-inner {
-      overflow: hidden;
-      cursor: zoom-in;
-      position: relative;
-    }
-
-    .avatar-inner.is-zoomed {
-      cursor: zoom-out;
-    }
-
-    .avatar-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      border-radius: 50%;
-      transform-origin: center center;
-      transform: scale(1);
-      transition: transform 0.28s ease;
-      display: block;
-    }
-
-    .avatar-inner.is-zoomed img {
-      transform: scale(1.65);
-    }
-
-    /* Project 1: Minimal Interactive Artifact Card */
-    .mini-artifact {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 1.5rem;
-      align-items: start;
-      background: var(--bg-card);
-      border: var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
-      box-shadow: var(--soft-shadow);
-    }
-
-    .mini-poster {
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      border: var(--card-border);
-      aspect-ratio: 3 / 4.2;
-      background: var(--bg-secondary);
-      cursor: zoom-in;
-      position: relative;
-    }
-
-    .mini-poster.is-zoomed {
-      cursor: zoom-out;
-    }
-
-    .mini-poster img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform-origin: center center;
-      transform: scale(1);
-      transition: transform 0.28s ease;
-    }
-
-    .mini-poster.is-zoomed img {
-      transform: scale(1.85);
-    }
-
-    .mini-meta {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-pink);
-      margin-bottom: 0.25rem;
-    }
-
-    .mini-title {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin-bottom: 0.85rem;
-    }
-
-    .mini-tabs {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.9rem;
-    }
-
-    .mini-tab {
-      padding: 0.32rem 0.75rem;
-      border-radius: var(--radius-full);
-      border: var(--card-border);
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mini-tab.active {
-      background: var(--accent-pink-soft);
-      color: var(--accent-pink);
-      border-color: var(--accent-pink);
-    }
-
-    .mini-text {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 1.15rem;
-    }
-
-    .mini-actions {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 720px) {
-      .mini-artifact {
-        grid-template-columns: 1fr;
-      }
-      .mini-poster {
-        max-width: 240px;
-      }
-    }
-  </style>
 </head>
 <body>
 
@@ -181,7 +36,7 @@
           <i class="fa-solid fa-moon icon-moon"></i>
           <i class="fa-solid fa-sun icon-sun"></i>
         </button>
-        <a href="#contact" class="btn btn-primary" style="padding: 0.5rem 1.15rem; font-size: 0.85rem;">
+        <a href="#contact" class="btn btn-primary btn-sm">
           Say Hi ♡
         </a>
       </div>
@@ -225,10 +80,11 @@
 
           <div class="avatar-glass-card">
             <div class="avatar-img-box">
-              <div class="avatar-inner" id="avatarZoom" title="Click to zoom">
+              <div class="avatar-inner">
                 <img
                   src="images/profile%20photo.jpeg"
                   alt="Nurul Aliyyah profile photo"
+                  data-lightbox
                 />
               </div>
             </div>
@@ -256,7 +112,7 @@
             <p class="about-text">
               I am currently pursuing a <strong>Bachelor of Computer Science (Data Engineering)</strong> at Universiti Teknologi Malaysia (UTM). I love bridging analytical problem-solving—from C++ algorithms and digital logic to cloud architecture—with clean, intuitive user interfaces.
             </p>
-            <p class="about-text" style="margin-bottom: 0;">
+            <p class="about-text about-text--last">
               When I'm not debugging code or designing system workflows, you'll find me organizing student club initiatives, exploring UI/UX aesthetics, or documenting my learning journey on GitHub.
             </p>
           </div>
@@ -339,16 +195,20 @@
         <!-- Category Filter Buttons -->
         <div class="filter-tabs" role="tablist">
           <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="Talk">Industry Talk</button>
+          <button class="filter-btn" data-filter="software">Software & Logic</button>
           <button class="filter-btn" data-filter="web">Web & UI</button>
           <button class="filter-btn" data-filter="cloud">Cloud & Systems</button>
         </div>
 
         <div class="projects-grid">
           <!-- Project 1: Minimal Artifact Card -->
-          <article class="mini-artifact" data-category="Talk">
-            <div class="mini-poster" id="miniPosterZoom" title="Click to zoom">
-              <img src="images/industry-talk1.webp" alt="Creative Thinking talk poster preview" />
+          <article class="mini-artifact" data-category="cloud">
+            <div class="mini-poster">
+              <img
+                src="images/industry-talk1.webp"
+                alt="Creative Thinking talk poster preview"
+                data-lightbox
+              />
             </div>
 
             <div>
@@ -370,8 +230,7 @@
                   href="https://github.com/Maifleur/Maifleur.github.io/blob/main/Projects/Assignment%201%20Report.pdf"
                   target="_blank"
                   rel="noopener"
-                  class="btn btn-primary"
-                  style="padding: 0.45rem 1rem; font-size: 0.82rem;"
+                  class="btn btn-primary btn-sm"
                 >
                   View Report
                 </a>
@@ -379,8 +238,7 @@
                   href="https://www.linkedin.com/in/maifleur"
                   target="_blank"
                   rel="noopener"
-                  class="btn btn-secondary"
-                  style="padding: 0.45rem 1rem; font-size: 0.82rem;"
+                  class="btn btn-secondary btn-sm"
                 >
                   LinkedIn Post
                 </a>
@@ -472,7 +330,7 @@
               <span class="timeline-year">2026 — Present</span>
               <h3 class="timeline-title">B.Sc. Computer Science (Data Engineering)</h3>
               <p class="timeline-subtitle">Universiti Teknologi Malaysia (UTM)</p>
-              <p style="font-size: 0.9rem; color: var(--text-muted);">
+              <p class="timeline-desc">
                 Focusing on Data Engineering, Cloud Computing (AWS), Discrete Structures, Digital Logic, and Structured Programming in C++.
               </p>
             </div>
@@ -484,7 +342,7 @@
               <span class="timeline-year">2025 — 2026</span>
               <h3 class="timeline-title">Matriculation Programme (Computer Science)</h3>
               <p class="timeline-subtitle">Ministry of Education Malaysia</p>
-              <p style="font-size: 0.9rem; color: var(--text-muted);">
+              <p class="timeline-desc">
                 Built strong foundations in Java object-oriented programming, algorithms, data representation, and analytical problem-solving.
               </p>
             </div>
@@ -503,10 +361,8 @@
 
         <div class="contact-grid">
           <div class="contact-info-card">
-            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 1rem;">
-              Let's Connect!
-            </h3>
-            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.75rem;">
+            <h3 class="contact-heading">Let's Connect!</h3>
+            <p class="contact-subtext">
               Whether you have a project idea, study group inquiry, or just want to say hello, my inbox is always open.
             </p>
 
@@ -514,7 +370,7 @@
               <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
               <div class="contact-text">
                 <h4>Email</h4>
-                <p><a href="mailto:liyyasara@gmail.com" style="color: inherit; text-decoration: none;">liyyasara@gmail.com</a></p>
+                <p><a href="mailto:liyyasara@gmail.com">liyyasara@gmail.com</a></p>
               </div>
             </div>
 
@@ -522,15 +378,15 @@
               <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
               <div class="contact-text">
                 <h4>GitHub</h4>
-                <p><a href="https://github.com/Maifleur" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">github.com/Maifleur</a></p>
+                <p><a href="https://github.com/Maifleur" target="_blank" rel="noopener">github.com/Maifleur</a></p>
               </div>
             </div>
 
-            <div class="contact-item" style="margin-bottom: 0;">
+            <div class="contact-item contact-item--last">
               <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
               <div class="contact-text">
                 <h4>LinkedIn</h4>
-                <p><a href="https://www.linkedin.com/in/maifleur" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">linkedin.com/in/maifleur</a></p>
+                <p><a href="https://www.linkedin.com/in/maifleur" target="_blank" rel="noopener">linkedin.com/in/maifleur</a></p>
               </div>
             </div>
           </div>
@@ -539,7 +395,7 @@
             <form id="contactForm">
               <div class="form-group">
                 <label for="name" class="form-label">Your Name</label>
-                <input type="text" id="name" class="form-input" placeholder="e.g., Nurul Aliyyah Maisarah" required />
+                <input type="text" id="name" class="form-input" placeholder="e.g., Ali bin Abu" required />
               </div>
 
               <div class="form-group">
@@ -552,7 +408,7 @@
                 <textarea id="message" class="form-textarea" placeholder="Write your message here..." required></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              <button type="submit" class="btn btn-primary btn-full">
                 <i class="fa-solid fa-paper-plane"></i> Send Message
               </button>
 
@@ -573,6 +429,15 @@
     </div>
   </footer>
 
+  <!-- Bigger Image Lightbox Modal -->
+  <div class="lightbox-backdrop" id="imageLightbox" aria-hidden="true">
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Expanded image view">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close expanded image">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
   <!-- Interactive Scripts -->
   <script>
     // 1. Light / Dark Theme Toggle
@@ -588,7 +453,7 @@
       localStorage.setItem('portfolio-theme', nextTheme);
     });
 
-    // 2. Project Category Filtering (supports both .project-card and .mini-artifact)
+    // 2. Project Category Filtering
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectItems = document.querySelectorAll('.projects-grid > article');
 
@@ -627,42 +492,45 @@
       });
     });
 
-    // 4. Reusable Click-to-Zoom & Pan Helper (Profile Photo + Project 1 Poster)
-    function enableClickZoom(boxId) {
-      const box = document.getElementById(boxId);
-      const img = box ? box.querySelector('img') : null;
-      if (!box || !img) return;
+    // 4. Bigger Image Lightbox Modal
+    (function () {
+      const backdrop = document.getElementById('imageLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
 
-      box.addEventListener('click', (e) => {
-        const isZoomed = box.classList.toggle('is-zoomed');
-        if (!isZoomed) {
-          img.style.transformOrigin = 'center center';
-        } else {
-          const rect = box.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 100;
-          const y = ((e.clientY - rect.top) / rect.height) * 100;
-          img.style.transformOrigin = `${x}% ${y}%`;
+      if (!backdrop || !lightboxImg || !closeBtn) return;
+
+      function openLightbox(imgEl) {
+        lightboxImg.src = imgEl.currentSrc || imgEl.src;
+        lightboxImg.alt = imgEl.alt || 'Expanded image';
+        lightboxCaption.textContent = imgEl.alt || '';
+        backdrop.classList.add('is-open');
+        backdrop.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        backdrop.classList.remove('is-open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = '';
+      }
+
+      document.querySelectorAll('img[data-lightbox]').forEach((img) => {
+        img.addEventListener('click', () => openLightbox(img));
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+          closeLightbox();
         }
       });
-
-      box.addEventListener('mousemove', (e) => {
-        if (!box.classList.contains('is-zoomed')) return;
-        const rect = box.getBoundingClientRect();
-        const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-        const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-        img.style.transformOrigin = `${x}% ${y}%`;
-      });
-
-      box.addEventListener('mouseleave', () => {
-        if (box.classList.contains('is-zoomed')) {
-          box.classList.remove('is-zoomed');
-          img.style.transformOrigin = 'center center';
-        }
-      });
-    }
-
-    enableClickZoom('avatarZoom');
-    enableClickZoom('miniPosterZoom');
+    })();
 
     // 5. Contact Form Submission Feedback
     const contactForm = document.getElementById('contactForm');
